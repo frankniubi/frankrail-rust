@@ -1,0 +1,18 @@
+[package]
+name = "frankrail-block-models"
+version = "0.1.0"
+edition = "2024"
+description = "Minecraft 1.20.1 + MTR/JCM/LU/RU/mtrsignage Blockstate & JSON Model Compiler, Sub-Block Collision Builder, and Bleeding-Free Texture Atlas"
+
+[dependencies]
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+glam = "0.30"
+rayon = "1.12"
+ahash = "0.8"
+bytemuck = { version = "1.25", features = ["derive"] }
+
+[dev-dependencies]
+flate2 = "1.1"

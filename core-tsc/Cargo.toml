@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/frankrail-tsc",
+    "crates/frankrail-world-codec",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["FrankRail Rust Refactoring Team"]
+license = "MIT"
+
+[workspace.dependencies]
+flate2 = "1.1"
+rayon = "1.11"
+rustc-hash = "2.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+smallvec = { version = "1.15", features = ["serde"] }
+thiserror = "2.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false

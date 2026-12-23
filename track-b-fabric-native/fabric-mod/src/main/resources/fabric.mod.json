@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "frankrail-rust-bridge",
+	"version": "${version}",
+	"name": "FrankRail Rust Native Bridge",
+	"description": "Track B dual-platform (Windows & Linux x86_64) Fabric 1.20.1 + Rust native JNI acceleration bridge for MTR 4.0.5+ (Server, Client, and Render kernels).",
+	"authors": [
+		"FrankRail Track B Architect"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"ai.frankrail.rustbridge.FrankRailRustBridge"
+		],
+		"client": [
+			"ai.frankrail.rustbridge.FrankRailRustBridgeClient"
+		]
+	},
+	"mixins": [
+		"frankrailrustbridge.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.15.0",
+		"minecraft": "~1.20.1",
+		"mtr": ">=4.0.5 <4.1",
+		"fabric-api": "*"
+	}
+}

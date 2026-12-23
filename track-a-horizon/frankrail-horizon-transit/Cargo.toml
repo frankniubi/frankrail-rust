@@ -1,0 +1,64 @@
+[package]
+name = "frankrail-horizon-transit"
+version = "0.1.0"
+edition = "2024"
+description = "Track A Gap D Solution: GPU-driven wgpu 31.0.1 MTR transit renderer, 1.20.1->26.3 Anvil migrator, frankrail-tsc unified simulation, and Horizon render_slots hook"
+
+[lib]
+name = "frankrail_horizon_transit"
+path = "src/lib.rs"
+
+[[bin]]
+name = "frankrail-horizon-transit"
+path = "src/main.rs"
+
+[dependencies]
+# Direct read-only link to Track core-tsc Java-parity MTR 4.0.5/4.0.6 simulation & RailMath engine
+frankrail-tsc = { path = "../../core-tsc/crates/frankrail-tsc" }
+
+# Direct read-only link to Phase 1 certified crates (JSON block models, 3D .bbmodel/.obj trains, dynamic signage, multiplayer net)
+frankrail-block-models = { path = "../crates/frankrail-block-models" }
+frankrail-vehicle-models = { path = "../crates/frankrail-vehicle-models" }
+frankrail-signage = { path = "../crates/frankrail-signage" }
+frankrail-net = { path = "../crates/frankrail-net" }
+frankrail-audio = { path = "../crates/frankrail-audio" }
+frankrail-vanilla-assets = { path = "../crates/frankrail-vanilla-assets" }
+tokio = { version = "1.54", features = ["full"] }
+
+# Direct integration with our Horizon fork crates (zero version skew)
+horizon-core = { path = "../horizon/crates/horizon-core" }
+horizon-world = { path = "../horizon/crates/horizon-world" }
+horizon-client-render = { path = "../horizon/crates/horizon-client-render", default-features = false }
+
+# Exact wgpu/glam/bytemuck/tiny-skia/winit/zip versions cached offline
+wgpu = { version = "31.0.1", default-features = false, features = ["std", "vulkan", "dx12", "wgsl", "naga-ir"] }
+winit = "0.30.13"
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+glam = "0.30"
+bytemuck = { version = "1.25", features = ["derive"] }
+ahash = "0.8"
+pollster = "0.4"
+rayon = "1.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny-skia = "0.11"
+ab_glyph = "0.2.32"
+png = "0.18"
+log = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_ProcessStatus", "Win32_System_Threading"] }
+
+# Match Horizon's patched wgpu-hal/naga/libmimalloc-sys
+[patch.crates-io]
+wgpu-hal = { path = "../horizon/third_party/wgpu-hal" }
+naga = { path = "../horizon/third_party/naga" }
+libmimalloc-sys = { path = "../horizon/third_party/libmimalloc-sys" }
+
+[lints]
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+incremental = true

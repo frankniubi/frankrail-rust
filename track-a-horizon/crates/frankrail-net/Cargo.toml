@@ -1,0 +1,28 @@
+[package]
+name = "frankrail-net"
+version = "0.1.0"
+edition = "2024"
+description = "Full-stack Rust multiplayer protocol, dual-protocol MC 1.20.1 SLP responder, 9-region chunk streamer, persistent world delta store, and frankrailai HTTP control API"
+
+[lib]
+name = "frankrail_net"
+path = "src/lib.rs"
+
+[dependencies]
+frankrail-tsc = { path = "../../../core-tsc/crates/frankrail-tsc" }
+tokio = { version = "1.54", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1.1"
+zstd = "0.13"
+crc32fast = "1.5"
+parking_lot = "0.12"
+ahash = "0.8"
+byteorder = "1.5"
+rayon = "1.12"
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+incremental = true

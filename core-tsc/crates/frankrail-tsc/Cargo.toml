@@ -1,0 +1,23 @@
+[package]
+name = "frankrail-tsc"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "High-performance Rust implementation of MTR 4.0.5/4.0.6 Transport Simulation Core (TSC)"
+
+[lib]
+name = "frankrail_tsc"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "frankrail-tsc-cli"
+path = "src/bin/frankrail_tsc_cli.rs"
+
+[dependencies]
+rayon.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+smallvec.workspace = true
+thiserror.workspace = true

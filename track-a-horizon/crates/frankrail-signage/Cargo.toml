@@ -1,0 +1,33 @@
+[package]
+name = "frankrail-signage"
+version = "0.1.0"
+edition = "2024"
+description = "Authentic MTR 4.0.5/4.0.6 & JCM dynamic signage, railway signs, route maps, destination signs, live PIDS, and incremental Rayon texture atlas"
+license = "MIT"
+
+[workspace]
+
+[lib]
+name = "frankrail_signage"
+path = "src/lib.rs"
+
+[dependencies]
+frankrail-tsc = { path = "../../../core-tsc/crates/frankrail-tsc" }
+frankrail-world-codec = { path = "../../../core-tsc/crates/frankrail-world-codec" }
+
+tiny-skia = "0.11"
+ab_glyph = "0.2.32"
+png = "0.18"
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+flate2 = "1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1.12"
+ahash = "0.8"
+thiserror = "2"
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+incremental = true

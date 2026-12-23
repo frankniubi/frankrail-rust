@@ -1,0 +1,22 @@
+[package]
+name = "frankrail-world-codec"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Minecraft 1.20.1 Anvil (.mca) & NBT parser, modded block/BE inventory, and Horizon migration mapper"
+
+[lib]
+name = "frankrail_world_codec"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "frankrail-world-inventory"
+path = "src/bin/world_inventory.rs"
+
+[dependencies]
+flate2.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

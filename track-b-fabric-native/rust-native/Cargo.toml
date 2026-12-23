@@ -1,0 +1,23 @@
+[package]
+name = "frankrail_native"
+version = "0.2.0"
+edition = "2021"
+description = "FrankRail Track B native Rust acceleration bridge for Fabric 1.20.1 + MTR 4.0.5 (Server, Client, Render)"
+
+[lib]
+name = "frankrail_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = "0.21"
+rayon = "1.10"
+tiny-skia = "0.11"
+png = "0.17"
+rustc-hash = "2.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"

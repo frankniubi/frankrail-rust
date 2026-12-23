@@ -1,0 +1,52 @@
+# Rust / Cargo build outputs
+**/target/
+*.pdb
+*.lib
+*.exp
+*.rlib
+
+# Gradle / Fabric Loom / Java outputs
+**/build/
+**/.gradle/
+**/run/
+**/out/
+**/classes/
+*.class
+
+# Local bench, test servers, logs, captures, and generated artifacts
+**/bench-run/
+**/bench-out*/
+**/server-run/
+**/bench-micro/classes/
+core-tsc/bench-java-vs-rust/out/
+core-tsc/bench-java-vs-rust/classes/
+verification/logs-*/
+**/*.jfr
+**/*.log
+**/*.tmp
+**/*.png
+**/*.jpg
+**/*.jpeg
+
+# Compiled binaries & archives (keep gradle wrapper jars)
+*.dll
+*.so
+*.dylib
+*.exe
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.tgz
+*.tar.gz
+
+# Tracked separately as frankniubi/horizon fork
+track-a-horizon/horizon/
+
+# IDE, Python & OS
+__pycache__/
+*.pyc
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
