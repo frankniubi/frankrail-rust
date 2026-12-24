@@ -34,7 +34,7 @@ import java.util.Locale;
  */
 public final class NativeBridge {
 
-	public static final String MOD_VERSION = "0.3.0";
+	public static final String MOD_VERSION = "0.3.1";
 	public static final int MAGIC_OK = 0x4652_0100;
 	public static final int ABI_VERSION_0_2_0 = 0x4652_0200;
 	public static final byte PF_EDGE_ONE_WAY = 1;

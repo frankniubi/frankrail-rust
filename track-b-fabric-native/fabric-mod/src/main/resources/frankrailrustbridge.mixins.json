@@ -59,7 +59,9 @@
 		"DefaultRailMeshCacheMixin",
 		"VehicleModelCacheMarkerMixin",
 		"VehicleModelCachedResourceBudgetMixin",
-		"VehicleResourceCacheBuildScopeMixin"
+		"VehicleResourceCacheBuildScopeMixin",
+		"ClientRouteAssetSessionMixin",
+		"ClientRouteAssetManagerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0
