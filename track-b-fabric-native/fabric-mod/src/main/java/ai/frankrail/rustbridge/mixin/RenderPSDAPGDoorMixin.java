@@ -136,7 +136,7 @@ public abstract class RenderPSDAPGDoorMixin<T extends BlockPSDAPGDoorBase.BlockE
 		if (!FrankRailRustBridge.isBeGlobalOptEnabled() || blockEntity == null) {
 			return;
 		}
-		// PSD/APG/Lift doors slide at most 0.75 blocks horizontally and render within their own Y block.
+		// PSD/APG doors slide at most 1.0 block (lift doors 0.75 blocks) horizontally and render within their own Y block.
 		// Any door at local section coords [1..14] x [1..14] is 100% strictly inside its 16x16x16 chunk section!
 		final BlockPos pos = ((BlockEntity) (Object) blockEntity).getPos();
 		final int lx = pos.getX() & 15;
@@ -167,7 +167,7 @@ public abstract class RenderPSDAPGDoorMixin<T extends BlockPSDAPGDoorBase.BlockE
 		final BlockPos mcPos = mcBe.getPos();
 		final BlockState mcState = mcBe.getCachedState();
 		final Direction facing = frankrail$safeGet(mcState, BlockPSDAPGDoorBase.FACING.data, Direction.NORTH);
-		final boolean side = frankrail$safeGet(mcState, BlockPSDAPGDoorBase.SIDE.data, IBlock.EnumSide.LEFT) == IBlock.EnumSide.RIGHT;
+		final boolean side = ((DoorBlockEntityFastAccess) (Object) entity).frankrail$getEffectiveSideRight();
 		final boolean half = frankrail$safeGet(mcState, BlockPSDAPGDoorBase.HALF.data, IBlock.DoubleBlockHalf.LOWER) == IBlock.DoubleBlockHalf.UPPER;
 		final boolean end = frankrail$safeGet(mcState, BlockPSDAPGDoorBase.END.data, Boolean.FALSE);
 		final boolean unlocked = frankrail$safeGet(mcState, BlockPSDAPGDoorBase.UNLOCKED.data, Boolean.FALSE);

@@ -298,8 +298,8 @@ pub struct Simulator {
     pub graph: RailGraph,
     pub signals: SignalTracker,
     pub sidings: Vec<SidingRuntime>,
-    /// 4 transport modes × 2 tick slots (`[0]` = previous tick, `[1]` = current tick).
-    pub vehicle_positions: [[OccupancySlot; 2]; 4],
+    /// 5 transport modes × 2 tick slots (`[0]` = previous tick, `[1]` = current tick).
+    pub vehicle_positions: [[OccupancySlot; 2]; 5],
     pub current_millis: i64,
     pub last_millis: i64,
     pub game_millis: i64,
@@ -331,6 +331,7 @@ impl Simulator {
         let num_rails = world.rails.len();
         let signals = SignalTracker::new(num_rails);
         let vehicle_positions = [
+            [OccupancySlot::new(num_rails), OccupancySlot::new(num_rails)],
             [OccupancySlot::new(num_rails), OccupancySlot::new(num_rails)],
             [OccupancySlot::new(num_rails), OccupancySlot::new(num_rails)],
             [OccupancySlot::new(num_rails), OccupancySlot::new(num_rails)],

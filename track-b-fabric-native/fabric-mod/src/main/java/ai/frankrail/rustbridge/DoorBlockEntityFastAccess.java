@@ -17,4 +17,6 @@ public interface DoorBlockEntityFastAccess {
 	boolean frankrail$isActivelyAnimating();
 
 	boolean frankrail$hasApgLightCached(World world, BlockPos pos, Direction facing, boolean sideRight);
+
+	boolean frankrail$getEffectiveSideRight();
 }

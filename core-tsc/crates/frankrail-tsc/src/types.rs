@@ -412,6 +412,7 @@ pub enum TransportMode {
     Boat = 1,
     CableCar = 2,
     Airplane = 3,
+    Bus = 4,
 }
 
 impl TransportMode {
@@ -421,6 +422,7 @@ impl TransportMode {
             "BOAT" => Self::Boat,
             "CABLE_CAR" => Self::CableCar,
             "AIRPLANE" => Self::Airplane,
+            "BUS" => Self::Bus,
             _ => Self::Train,
         }
     }
@@ -429,7 +431,7 @@ impl TransportMode {
     pub const fn max_length(self) -> usize {
         match self {
             Self::Train => i32::MAX as usize,
-            Self::Boat | Self::CableCar | Self::Airplane => 1,
+            Self::Boat | Self::CableCar | Self::Airplane | Self::Bus => 1,
         }
     }
 
@@ -723,5 +725,24 @@ where
             };
         }
         index = ((low_index + high_index) / 2).clamp(0, list_size - 1);
+    }
+}
+
+#[cfg(test)]
+mod bus_mode_tests {
+    use super::TransportMode;
+
+    #[test]
+    fn bus_transport_mode_matches_java_tsc() {
+        assert_eq!(TransportMode::Train as usize, 0);
+        assert_eq!(TransportMode::Boat as usize, 1);
+        assert_eq!(TransportMode::CableCar as usize, 2);
+        assert_eq!(TransportMode::Airplane as usize, 3);
+        assert_eq!(TransportMode::Bus as usize, 4);
+        assert_eq!(TransportMode::from_name("BUS"), TransportMode::Bus);
+        assert_eq!(TransportMode::Bus.max_length(), 1);
+        assert!(!TransportMode::Bus.continuous_movement());
+        assert_eq!(TransportMode::Bus.stopping_space(), 8.0);
+        assert_eq!(TransportMode::Bus.default_speed_kmh(), 20);
     }
 }

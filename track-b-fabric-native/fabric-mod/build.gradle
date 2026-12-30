@@ -2,7 +2,7 @@ plugins {
 	id "fabric-loom" version "1.9-SNAPSHOT"
 }
 
-version = "0.3.2"
+version = "0.3.3"
 group = "ai.frankrail"
 base { archivesName = "frankrail-rust-bridge" }
 
@@ -35,6 +35,13 @@ dependencies {
 	}
 	compileOnly "com.google.code.findbugs:jsr305:3.0.2"
 	compileOnly "org.jetbrains:annotations:24.0.0"
+	testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+	testRuntimeOnly files(mtrJar)
+}
+
+test {
+	useJUnitPlatform()
 }
 
 java {

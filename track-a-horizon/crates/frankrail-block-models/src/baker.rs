@@ -1288,6 +1288,7 @@ fn is_non_collidable_block(ns: &str, name: &str, properties: &[(String, String)]
         if name == "rail"
             || name == "boat_node"
             || name == "airplane_node"
+            || name == "bus_node"
             || name.starts_with("railway_sign_")
             || name.starts_with("station_name_wall")
             || name.starts_with("lift_buttons_")
@@ -1497,7 +1498,7 @@ pub fn classify_ber_flags(ns: &str, name: &str) -> BerOverlayFlags {
                 BerOverlayFlags::DYNAMIC_LIFT_COMPONENT
             } else if name == "clock" {
                 BerOverlayFlags::DYNAMIC_CLOCK
-            } else if name == "rail" || name == "boat_node" || name == "airplane_node" {
+            } else if name == "rail" || name == "boat_node" || name == "airplane_node" || name == "bus_node" {
                 BerOverlayFlags::DYNAMIC_RAIL_NODE
             } else {
                 BerOverlayFlags::NONE
